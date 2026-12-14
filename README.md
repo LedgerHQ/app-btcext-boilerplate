@@ -28,6 +28,8 @@ The function has access to the entire content of the PSBT (via the functionality
 
 This function must validate all the external inputs, and it MUST reject if any unexpected input is present.
 
+The base app also routes BIP-322 message signing requests through this function. They are flagged with `st->bip322.is_message_signing`, and they are message signatures, not transactions. The base app validates their structure, but it does not review them. An app that does not implement a message review must reject them, as the example does.
+
 ### <code>sign_custom_inputs</code>
 
 This function can be implemented to allow your application to sign for external inputs, are all the inputs that do not belong to the wallet policy (and are therefore custom to the protocol of your app - as any unrecognized input would have been rejected by <code>validate_and_display_transaction</code>).
