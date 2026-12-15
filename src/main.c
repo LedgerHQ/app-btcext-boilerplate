@@ -240,6 +240,14 @@ bool validate_and_display_transaction(dispatcher_context_t *dc,
                                       sign_psbt_state_t *st,
                                       const uint8_t internal_inputs[64],
                                       const uint8_t internal_outputs[64]) {
+    // A BIP-322 message signing request is a message, not a transaction. This app has no message
+    // review, so it must not show it as a transaction.
+    if (st->bip322.is_message_signing) {
+        PRINTF("BIP-322 message signing is not supported\n");
+        SEND_SW(dc, SW_NOT_SUPPORTED);
+        return false;
+    }
+
     if (!validate_transaction(dc, st, internal_inputs, internal_outputs)) {
         return false;
     }
